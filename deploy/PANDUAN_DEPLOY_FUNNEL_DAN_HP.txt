@@ -1,0 +1,78 @@
+PANDUAN: PUBLIKASI DENGAN TAILSCALE FUNNEL + PEMASANGAN DI ANDROID / IPHONE
+===========================================================================
+Alamat aplikasi (contoh):  https://administrator.tailc993c2.ts.net     (tanpa :8000, tanpa Tailscale di HP pengguna)
+
+A. SISI SERVER (PC Windows bernama "administrator") - dilakukan sekali oleh admin
+ 1. Pastikan aplikasi berjalan:  buka  http://localhost:8000  di PC itu.
+    Agar jalan otomatis saat PC menyala:  PowerShell (Run as administrator) ->
+       powershell -ExecutionPolicy Bypass -File deploy\windows\install_autostart.ps1
+    Pasang pustaka notifikasi:  python -m pip install openpyxl pywebpush
+ 2. Tailscale admin console (login.tailscale.com/admin) > DNS:  aktifkan  MagicDNS  dan  HTTPS Certificates.
+ 3. Buka PowerShell / Command Prompt  "Run as administrator"  lalu jalankan:
+       tailscale funnel --bg 8000
+    (atau klik kanan deploy\windows\enable_funnel.bat > Run as administrator)
+    - Pertama kali, Tailscale menampilkan tautan ke admin console untuk menyetujui "Funnel" -> buka, setujui, lalu jalankan perintah di atas lagi.
+    - Hasil yang benar:  "Available on the internet: https://administrator.tailc993c2.ts.net"
+ 4. Tunggu hingga ~10 menit (DNS), lalu uji dari HP dengan WiFi MATI (pakai data seluler): buka alamat https di atas -> muncul halaman login.
+ 5. Perintah berguna:   tailscale funnel status     |   tailscale funnel reset   (matikan akses publik)
+    Jangan menyalakan/mematikan Funnel berulang-ulang (pembuatan sertifikat HTTPS ada batas frekuensinya).
+ 6. PC harus tetap MENYALA dan tidak sleep (Settings > System > Power > Sleep = Never). Notifikasi HP dikirim oleh PC ini.
+
+B. SEBELUM DIBUKA KE INTERNET (checklist keamanan)
+ [ ] Login sebagai admin > ganti password admin (tombol "Change password").
+ [ ] Business Development > PICs & Access: buat akun untuk setiap PIC (Create account) dengan role yang benar (Rizal = manager, lainnya = pic).
+ [ ] Admin > Public Display: pilih "Require an access key" lalu pakai link TV yang berisi key (halaman TV tidak memakai login) dan/atau pilih "Hide Value".
+ [ ] Tailscale: periksa syarat paket Anda (paket Personal gratis untuk penggunaan non-komersial) - tim perusahaan sebaiknya memakai paket berbayar.
+ [ ] Backup: salin pipeline.db dan folder attachments\ secara berkala ke tempat lain.
+
+C. SISI ADMIN: MEMBUAT LINK INSTALL UNTUK SETIAP PENGGUNA
+ 1. Buka  https://administrator.tailc993c2.ts.net/busdev  > tab  "PICs & Access".
+ 2. Pada baris PIC yang sudah punya akun, klik  "Install link".
+ 3. Pilih masa berlaku (24 jam / 3 hari / 7 hari) dan jumlah perangkat (1-3). Kolom "App address" harus berisi alamat https Funnel di atas (tersimpan otomatis untuk berikutnya).
+ 4. Klik  "Generate link"  -> tekan "Share via WhatsApp" (atau Copy link, atau minta pengguna scan QR code di layar).
+ 5. Link bersifat PRIBADI: membuka link = otomatis masuk ke akun orang itu. Kirim hanya ke orangnya. Bila HP hilang: klik  "Revoke all devices".
+
+D. SISI PENGGUNA - ANDROID (Chrome)
+ 1. Buka link dari admin (WhatsApp > ketuk link; pilih buka dengan Chrome).
+ 2. Halaman "Halo, <nama>" muncul = akun sudah tersambung otomatis.
+ 3. Ketuk tombol  "Pasang aplikasi"  (atau menu ⋮ Chrome > "Instal aplikasi" / "Tambahkan ke layar utama") > Instal.
+ 4. Buka ikon "Pipeline" di layar HP: langsung masuk ke Business Development tanpa mengetik password.
+ 5. Ketuk "Izinkan" saat muncul permintaan notifikasi (muncul otomatis saat pertama kali). Notifikasi uji akan tampil.
+ 6. Tips: Pengaturan HP > Aplikasi > Pipeline (Chrome) > Notifikasi = aktif; jangan batasi baterai untuk Chrome.
+E. SISI PENGGUNA - IPHONE / IPAD (iOS 16.4 atau lebih baru)
+ 1. Buka link dari admin di  SAFARI  (jika terbuka di aplikasi WhatsApp: ketuk ikon kompas / "Buka di Safari").
+ 2. Halaman "Halo, <nama>" muncul = akun sudah tersambung otomatis.
+ 3. Ketuk  Bagikan (kotak berpanah)  >  "Tambah ke Layar Utama"  >  Tambah.
+ 4. Tutup Safari, buka ikon "Pipeline" dari Layar Utama: langsung masuk ke akun Anda.
+ 5. Ketuk "Izinkan" saat muncul permintaan notifikasi (notifikasi iPhone HANYA berfungsi dari ikon Layar Utama).
+ 6. Tips: Pengaturan > Notifikasi > Pipeline = Izinkan; periksa mode Fokus / Jangan Ganggu.
+F. NOTIFIKASI YANG DITERIMA
+ - Pekerjaan baru ditugaskan / PIC berubah (sekitar 1 menit)
+ - Working list yang BARU overdue (dicek tiap menit, dikirim 07.00-20.59 WIB, sekali per pekerjaan)
+ - Ringkasan harian pukul 08.00 WIB: jumlah overdue + due today (+ follow-up Pipeline). Manager/Admin: ringkasan tim.
+ Ketuk notifikasi untuk membuka aplikasi. Matikan/hidupkan lewat tombol 📲 di aplikasi.
+G. MASALAH UMUM
+ - "Link kedaluwarsa / sudah dipakai": minta admin membuat link baru.
+ - Alamat tidak terbuka dari data seluler: tunggu DNS (hingga 10 menit); cek  tailscale funnel status  di PC; pastikan PC & aplikasi menyala.
+ - Tombol "Pasang aplikasi" tidak muncul di Android: pakai menu ⋮ > Instal aplikasi (pastikan alamat diawali https://).
+ - iPhone tidak menawarkan notifikasi: pastikan dibuka dari ikon Layar Utama dan iOS >= 16.4.
+ - Kembali meminta login: Anda menekan Sign out (itu memutus perangkat) atau admin mencabut akses -> minta link baru, atau login dengan username & password.
+ - Lupa password: admin > PICs & Access > "Reset password".
+
+H. FUNNEL TIDAK BISA DIBUKA - DIAGNOSIS BERTAHAP
+ Catatan: http://administrator.tailc993c2.ts.net:8000 hanya jalan di perangkat yang tergabung di tailnet (port 8000 langsung ke PC).
+ Alamat https://...ts.net (port 443) adalah hal LAIN: baru ada setelah "tailscale funnel --bg 8000" aktif. Jadi mulai dari server:
+ 1. Jalankan  deploy\windows\diagnose_funnel.bat  (Run as administrator) -> hasilnya funnel_diagnosis.txt. Baca seperti ini:
+    [3] "No serve config" / kosong ........ Funnel BELUM aktif -> jalankan ulang:  tailscale funnel --bg 8000  (PowerShell Administrator) dan baca pesannya:
+         - ada tautan login.tailscale.com -> buka & setujui Funnel, lalu jalankan perintah lagi
+         - "HTTPS ... not enabled" ......... Admin console > DNS > aktifkan HTTPS Certificates
+         - "access denied" ................. bukan konsol Administrator
+    [3] "Available on the internet: https://administrator..." tetapi [7] TIDAK mengembalikan IP -> DNS publik belum siap: tunggu s.d. 10 menit; jika >1 jam lihat status.tailscale.com
+    [6] bukan HTTP 200 ................... aplikasi tidak berjalan di port 8000 -> jalankan start_pipeline.bat
+    [6] 200, [3] ok, [7] ada IP, tetapi [9] gagal -> versi Tailscale bermasalah / sertifikat: perbarui Tailscale, lalu  tailscale funnel reset  dan ulangi  tailscale funnel --bg 8000
+ 2. Menguji dari PC server SENDIRI tidak dapat diandalkan untuk Funnel (nama diarahkan ke IP tailnet). Uji dari HP dengan WiFi mati (data seluler).
+ 3. Di HP Android: Pengaturan > Jaringan > DNS pribadi = Mati/Otomatis; matikan VPN lain; coba mode Incognito; coba jaringan lain (WiFi lain / hotspot).
+    Jenis galat di Chrome:  ERR_NAME_NOT_RESOLVED = DNS belum ada/ diblokir | ERR_CONNECTION_TIMED_OUT = Funnel/port | 502 Bad Gateway = aplikasi mati | ERR_CERT_* = sertifikat/ jam HP salah.
+ 4. JALUR CEPAT TANPA FUNNEL (HTTPS tetap tersedia untuk notifikasi): pasang aplikasi Tailscale di setiap HP & login ke tailnet yang sama, di server jalankan
+       tailscale serve --bg 8000
+    lalu buka https://administrator.tailc993c2.ts.net dari HP (Tailscale ON). Link install tetap berfungsi (isi "App address" dengan alamat https yang sama).

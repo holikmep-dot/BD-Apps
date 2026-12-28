@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Public Project Monitoring</title>
+<style>
+:root{--bg:#f1f4fa;--c:#fff;--t:#0f172a;--m:#64748b;--p:#4f46e5;--b:#e3e8f1;--red:#dc2626}
+*{box-sizing:border-box;min-width:0}html{font-size:clamp(13px,.95vw,24px)}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--t);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:1rem;padding:.8rem 1.4rem;background:#fff;border-bottom:1px solid var(--b);flex-wrap:wrap}header img{height:2.6rem;max-width:9rem;object-fit:contain}
+header h1{margin:0;font-size:1.5rem;letter-spacing:-.3px}header small{color:var(--m);display:block}.sp{flex:1}.clock{text-align:right;font-weight:700;font-size:1.4rem}.clock small{font-weight:400;font-size:.8rem}
+button{font:inherit;padding:.45rem .9rem;border:1px solid var(--b);border-radius:.6rem;background:#fff;cursor:pointer;font-weight:500}button:hover{border-color:var(--p);color:var(--p)}button.p{background:var(--p);color:#fff;border-color:var(--p)}
+.kp{display:flex;gap:1rem;padding:1rem 1.4rem 0;flex-wrap:wrap}.k{background:#fff;border:1px solid var(--b);border-radius:1rem;padding:.7rem 1.2rem;flex:1 1 10rem}.k small{color:var(--m)}.k b{display:block;font-size:1.7rem;line-height:1.2}.k.r b{color:var(--red)}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem;padding:1rem 1.4rem 1.2rem;min-height:0}
+section{background:#fff;border:1px solid var(--b);border-radius:1rem;display:flex;flex-direction:column;min-height:0}section>h2{margin:0;padding:.9rem 1.1rem;font-size:1.1rem;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;gap:.5rem}section>h2 small{color:var(--m);font-weight:400}
+.list{overflow-y:auto;padding:.8rem;flex:1;scrollbar-width:thin}
+.card{border:1px solid var(--b);border-left:.35rem solid var(--p);border-radius:.8rem;padding:.7rem .9rem;margin-bottom:.6rem;background:#fff}.card.od,tr.od td{background:#fef2f2}.card.od{border-color:#fecaca;border-left-color:var(--red)}
+.row{display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start}.nm{font-weight:700;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sub{color:var(--m);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.85rem;color:var(--m);margin:.35rem 0}.meta b{color:var(--t)}
+.bg{padding:.15rem .6rem;border-radius:99px;font-size:.78rem;font-weight:600;white-space:nowrap;background:#eef0f6}.New\ Lead{background:#e0e7ff;color:#3730a3}.On\ Progress{background:#fef3c7;color:#92400e}.SPH\ Submitted{background:#cffafe;color:#155e75}.Won{background:#d1fae5;color:#065f46}.Lost,.High{background:#fee2e2;color:#b91c1c}.Hold{background:#e5e7eb;color:#374151}.Medium{background:#fde68a;color:#78350f}.Low{background:#e0f2fe;color:#075985}.odb{background:var(--red);color:#fff}
+.card.nl{background:#eff6ff;border-color:#bfdbfe;border-left-color:#3b82f6}.card.ls{background:#f1f5f9;border-color:#e2e8f0;border-left-color:#94a3b8}.card.ls .nm{color:#64748b}
+tr.nl td{background:#eff6ff}tr.nl td:first-child{border-left:.3rem solid #3b82f6}tr.ls td{background:#f1f5f9;color:#64748b}tr.ls td:first-child{border-left:.3rem solid #94a3b8}
+.bd{display:flex;flex-direction:column;align-items:flex-end}.bub{position:relative;margin-top:.55rem;background:#fff;color:var(--red);border:2px solid var(--red);border-radius:.8rem;padding:.15rem .7rem;font-weight:800;font-size:.85rem;letter-spacing:.3px;white-space:nowrap;animation:bp 1.3s ease-in-out infinite}.bub:before{content:"";position:absolute;top:-.5rem;right:1.1rem;border:.45rem solid transparent;border-top:0;border-bottom-color:var(--red)}
+@keyframes bp{50%{transform:scale(1.07);box-shadow:0 0 0 .3rem #dc262622}}
+.lg{display:flex;gap:1rem;padding:.4rem 1.1rem;font-size:.78rem;color:var(--m);border-bottom:1px solid var(--b);flex-wrap:wrap}.lg i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+.pr{height:.5rem;background:#e8ebf2;border-radius:9px;overflow:hidden}.pr i{display:block;height:100%;background:linear-gradient(90deg,var(--p),#06b6d4)}.od .pr i{background:var(--red)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}.list{overflow-x:hidden}th{position:sticky;top:0;background:#f8f9fc;text-align:left;font-size:.72rem;text-transform:uppercase;color:var(--m);padding:.55rem .6rem;z-index:1}td{padding:.55rem .6rem;border-bottom:1px solid var(--b);overflow-wrap:break-word;vertical-align:middle}td.n{white-space:nowrap}tr.od td:first-child{border-left:.3rem solid var(--red)}
+.em{text-align:center;color:var(--m);padding:2rem}#off{display:none;background:#fef3c7;color:#92400e;text-align:center;padding:.3rem;font-size:.85rem}
+body.fs .nofs,body:not(.fs) .onfs{display:none}
+@media(max-width:1000px){body{height:auto;overflow:auto}main{grid-template-columns:1fr}.list{max-height:70vh}}
+
+.card.nl{background:#ecfdf5;border-color:#bbf7d0;border-left-color:#22c55e}tr.nl td{background:#ecfdf5}tr.nl td:first-child{border-left:.3rem solid #22c55e}
+.card.ls{background:#1f2937;border-color:#111827;border-left-color:#000;color:#e5e7eb}.card.ls .nm{color:#fff}.card.ls .sub,.card.ls .meta{color:#9ca3af}.card.ls .meta b{color:#fff}.card.ls .pr{background:#374151}
+tr.ls td{background:#1f2937;color:#e5e7eb;border-bottom-color:#374151}tr.ls td:first-child{border-left:.3rem solid #000}tr.ls .sub{color:#9ca3af}tr.ls .pr{background:#374151}
+.New\ Lead{background:#dcfce7;color:#166534}.bg.Lost{background:#4b5563;color:#fff}.bg.High{background:#fee2e2;color:#b91c1c}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.6rem,1fr))}.k{padding:.6rem .9rem}.k b{font-size:1.5rem}.ks{cursor:pointer;border-top:.25rem solid var(--sc)}.ks.on{outline:2px solid var(--p)}.ks small:last-child{display:block;min-height:1em}
+.tb{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;padding:.5rem 1.1rem;border-bottom:1px solid var(--b)}.tb button{padding:.25rem .7rem;font-size:.8rem;border-radius:99px}.tb button.on{background:var(--p);color:#fff;border-color:var(--p)}.tb i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.35rem;background:var(--sc)}
+tr.gh td{background:#f1f5f9;font-weight:700;font-size:.9rem;border-top:2px solid #cbd5e1}tr.gh td span{color:var(--m);font-weight:500}
+.k b{white-space:nowrap}
+</style></head><body>
+<header><img id="lg" style="display:none"><div><h1>Public Project Monitoring</h1><small id="co"></small></div><div class="sp"></div><button id="pv" class="nofs" style="display:none" onclick="tv()"></button><button class="p nofs" onclick="document.documentElement.requestFullscreen()">⛶ Fullscreen</button><button class="onfs" onclick="document.exitFullscreen()">✕ Exit Fullscreen</button><div class="clock"><span id="clk"></span><small id="upd" style="display:block"></small></div></header>
+<div id="off">⚠ Connection lost – showing last data, retrying…</div>
+<div class="kp" id="kp"></div>
+<main><section><h2>⭐ Priority Projects <small id="pc"></small></h2><div class="list" id="pl"><div class="em">Loading…</div></div></section>
+<section><h2>📋 All Projects <small id="ac"></small></h2><div class="tb" id="tb"></div><div class="list" id="al"></div></section></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),today=()=>new Date().toISOString().slice(0,10);
+const fmt=n=>n>=1e9?'Rp '+(n/1e9).toFixed(2).replace('.',',')+' M':n>=1e6?'Rp '+Math.round(n/1e6).toLocaleString('id-ID')+' jt':'Rp '+Math.round(n||0).toLocaleString('id-ID');
+const days=d=>Math.max(1,Math.floor((new Date(today())-new Date(d))/864e5));let D=null,admin=false,SM='default',SF='';
+const rc=x=>x.overdue?'od':x.status=='New Lead'?'nl':x.status=='Lost'?'ls':'';
+const ORD=['New Lead','On Progress','SPH Submitted','Won','Hold','Lost'],SCO={'New Lead':'#22c55e','On Progress':'#f59e0b','SPH Submitted':'#06b6d4','Won':'#10b981','Hold':'#94a3b8','Lost':'#111827'};
+const setSF=s=>{SF=SF==s?'':s;render()},setSM=()=>{SM=SM=='status'?'default':'status';render()};
+function stCards(){return (D.by_status||[]).map(s=>`<div class="k ks ${SF==s.status?'on':''}" style="--sc:${SCO[s.status]}" onclick="setSF('${s.status}')"><small>${s.status}</small><b>${s.count}</b><small>${D.show_value&&s.value!=null?fmt(s.value):''}</small></div>`).join('')}
+function rowsHtml(L,sv){let o='',last=null;const row=x=>`<tr class="${rc(x)}"><td><b>${x.is_priority?'⭐ ':''}${esc(x.name)}</b><div class="sub">${esc(x.detail)}</div></td><td>${esc(x.pic||'-')}</td><td><span class="bg ${esc(x.status)}">${esc(x.status)}</span> ${odb(x)}</td><td class="n">${esc(x.deadline||'-')}</td><td><div class="pr"><i style="width:${x.progress}%"></i></div></td>${sv?`<td class="n">${x.amount!=null?fmt(x.amount):'-'}</td>`:''}</tr>`;
+if(SM!='status')return L.map(row).join('');
+const S2=[...L].sort((a,b)=>ORD.indexOf(a.status)-ORD.indexOf(b.status)||(b.overdue-a.overdue));
+for(const x of S2){if(x.status!=last){last=x.status;const g=S2.filter(y=>y.status==last),v=g.reduce((a,y)=>a+(y.amount||0),0);o+=`<tr class="gh"><td colspan="${sv?6:5}"><i style="display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:${SCO[last]||'#999'};margin-right:.4rem"></i>${esc(last)} <span>· ${g.length} projects${sv?' · '+fmt(v):''}</span></td></tr>`}o+=row(x)}return o}
+
+function odb(x){return x.overdue?`<span class="bg odb">OVERDUE${x.deadline?' · '+days(x.deadline)+'d':''}</span>`:''}
+function render(){if(!D)return;const sv=D.show_value,P=D.priority,A=D.projects,ov=D.overdue||{count:0,priority:0,projects:0},o=ov.count,rc=x=>x.overdue?'od':x.status=='New Lead'?'nl':x.status=='Lost'?'ls':'';
+const c=D.cfg;if(c.logo){$('#lg').src=c.logo;$('#lg').style.display=''}$('#co').textContent=c.company||c.title||'';if(c.accent)document.documentElement.style.setProperty('--p',c.accent);
+$('#kp').innerHTML=`<div class="k"><small>Priority projects</small><b>${P.length}</b></div><div class="k"><small>All projects</small><b>${A.length}</b></div><div class="k ${o?'r':''}"><small>Overdue projects</small><b>${o}${sv&&ov.value?` <span style="font-size:1rem;font-weight:600">· ${fmt(ov.value)}</span>`:''}</b><small>${ov.priority} of them priority</small></div>`+(sv?`<div class="k"><small>Total value</small><b>${fmt(D.total)}</b></div>`:'')+stCards();
+$('#pc').textContent=P.length+' items';$('#ac').textContent=A.length+' items';
+$('#pl').innerHTML=P.map(x=>`<div class="card ${rc(x)}"><div class="row"><div style="flex:1"><div class="nm">${esc(x.name)}</div><div class="sub">${esc(x.detail)}</div></div><div class="bd"><div>${x.priority?`<span class="bg ${esc(x.priority)}">${esc(x.priority)}</span> `:''}${odb(x)}</div>${x.overdue?'<div class="bub">FOLLOW UP !!</div>':''}</div></div><div class="meta"><span>PIC <b>${esc(x.pic||'-')}</b></span><span><span class="bg ${esc(x.status)}">${esc(x.status)}</span></span><span>Deadline <b>${esc(x.deadline||'-')}</b></span>${sv&&x.amount!=null?`<span>Value <b>${fmt(x.amount)}</b></span>`:''}</div>${x.action?`<div class="sub" style="white-space:normal">▶ ${esc(x.action)}</div>`:''}<div class="pr" title="Stage ${x.progress}%"><i style="width:${x.progress}%"></i></div></div>`).join('')||'<div class="em">No priority projects</div>';
+$('#al').innerHTML=`<table><thead><tr><th style="width:${sv?'27%':'32%'}">Project</th><th style="width:14%">PIC</th><th style="width:${sv?'20%':'24%'}">Status</th><th style="width:13%">Deadline</th><th style="width:12%">Stage</th>${sv?'<th style="width:14%">Value</th>':''}</tr></thead><tbody>${rowsHtml(SF?A.filter(a=>a.status==SF):A,sv)}</tbody></table>`;
+$('#tb').innerHTML=`<button class="${SM=='status'?'on':''}" onclick="setSM()">⇅ Group by Status</button><button class="${SF?'':'on'}" onclick="SF='';render()">All (${A.length})</button>`+ORD.map(s=>`<button class="${SF==s?'on':''}" style="--sc:${SCO[s]}" onclick="setSF('${s}')"><i></i>${s} (${A.filter(a=>a.status==s).length})</button>`).join('')+`<span style="margin-left:auto;font-size:.75rem;color:var(--m)">🔴 Overdue · 🟢 New Lead · ⚫ Lost</span>`;$('#upd').textContent='Updated '+D.now.slice(11);if(admin){$('#pv').style.display='';$('#pv').textContent=sv?'🙈 Hide Value':'👁 Show Value'}}
+const QK=new URLSearchParams(location.search).get('key');if(QK)localStorage.setItem('pk',QK);const KEY=QK||localStorage.getItem('pk')||'';
+async function load(){try{const r=await fetch('/api/public'+(KEY?'?key='+encodeURIComponent(KEY):''),{cache:'no-store'});const j=await r.json();if(!r.ok)throw Error(j.error||r.status);D=j;$('#off').style.display='none';render()}catch(e){$('#off').style.display='block';$('#off').textContent='⚠ '+(e.message||'Connection lost')+' – showing last data, retrying…'}}
+async function tv(){await fetch('/api/settings',{method:'POST',body:JSON.stringify({public_show_value:D.show_value?'0':'1'})});load()}
+fetch('/api/me').then(r=>r.ok?r.json():null).then(m=>{admin=m&&m.role=='admin';render()}).catch(()=>{});
+document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('fs',!!document.fullscreenElement));
+setInterval(()=>$('#clk').textContent=new Date().toLocaleTimeString('en-GB'),1000);$('#clk').textContent=new Date().toLocaleTimeString('en-GB');
+load();setInterval(load,15000);
+// gentle auto-scroll for long lists on TV (pauses on hover)
+function auto(id){const e=$(id);let d=1,p=0;e.onmouseenter=()=>p=1;e.onmouseleave=()=>p=0;setInterval(()=>{if(p||e.scrollHeight<=e.clientHeight+4)return;e.scrollTop+=d;if(e.scrollTop+e.clientHeight>=e.scrollHeight-1||e.scrollTop<=0)d=-d},60)}auto('#pl');auto('#al');
+</script></body></html>

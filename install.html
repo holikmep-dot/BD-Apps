@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pasang aplikasi Pipeline</title>
+<meta name="theme-color" content="#4f46e5"><meta name="referrer" content="no-referrer"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pipeline">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#4f46e5,#0ea5e9);min-height:100vh;color:#0f172a;padding:max(16px,env(safe-area-inset-top)) 16px 28px}
+.c{max-width:480px;margin:0 auto}.logo{display:flex;gap:12px;align-items:center;color:#fff;margin:6px 0 14px}.logo img{width:52px;height:52px;border-radius:14px}.logo b{font-size:20px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 8px 28px #0003}h1{font-size:21px;margin:0 0 4px}.sub{color:#64748b;margin:0}
+.ok{display:inline-block;background:#dcfce7;color:#166534;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600;margin-top:8px}
+ol{padding-left:0;margin:10px 0 0;list-style:none;counter-reset:s}li{counter-increment:s;display:flex;gap:12px;margin:12px 0;align-items:flex-start}li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:#4f46e5;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+li b{color:#4f46e5}.k{display:inline-block;border:1px solid #cbd5e1;border-radius:7px;padding:0 7px;background:#f1f5f9;font-size:14px;white-space:nowrap}
+button{font:inherit;font-weight:600;border:0;border-radius:14px;padding:14px 18px;width:100%;margin-top:8px;cursor:pointer}.p{background:#4f46e5;color:#fff}.s{background:#eef2ff;color:#3730a3}
+.warn{background:#fef3c7;color:#92400e;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}.err{color:#b91c1c}small{color:#64748b}
+</style></head><body><div class="c"><div class="logo"><img src="/icon-192.png" alt=""><b>Pipeline Management</b></div><div id="app"></div></div>
+<script>
+const I=/*DATA*/null,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ua=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/android/i.test(ua),
+ standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,app=$('#app');
+if(!I.ok){const m={expired:'Link ini sudah kedaluwarsa.',used:'Link ini sudah dipakai sebanyak batas perangkat yang diizinkan.',invalid:'Link tidak valid.'}[I.err]||'Link tidak valid.';
+ app.innerHTML=`<div class="card"><h1 class="err">⚠ ${m}</h1><p>Minta admin membuat <b>link install baru</b> untuk akun Anda, lalu buka lagi dari HP.</p><p class="sub">Atau buka alamat aplikasi dan login dengan username &amp; password Anda.</p><button class="s" onclick="location.href='/'">Buka halaman login</button></div>`}
+else{
+ if(standalone){location.replace(I.start)}
+ document.head.insertAdjacentHTML('beforeend',`<link rel="manifest" href="${esc(I.manifest)}">`);
+ if(isIOS)history.replaceState(null,'',I.start);   // iPhone "Add to Home Screen" saves the current address -> it already contains the sign-in token
+ let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;draw()});
+ const steps=()=>isIOS?`<ol><li><div>Buka link ini di <b>Safari</b> (bukan di dalam aplikasi lain).</div></li><li><div>Ketuk tombol <b>Bagikan</b> <span class="k">⬆︎</span> di bagian bawah layar.</div></li><li><div>Pilih <b>Tambah ke Layar Utama</b> <span class="k">＋ Add to Home Screen</span>, lalu ketuk <b>Tambah</b>.</div></li><li><div>Tutup Safari, lalu buka ikon <b>Pipeline</b> dari Layar Utama. Anda <b>langsung masuk</b> ke akun Anda.</div></li><li><div>Saat diminta, ketuk <b>Izinkan</b> untuk notifikasi (wajib dari ikon Layar Utama, iOS 16.4+).</div></li></ol>`
+  :`<ol><li><div>${ev?'Ketuk tombol <b>Pasang aplikasi</b> di bawah.':'Ketuk menu <span class="k">⋮</span> di Chrome, lalu pilih <b>Instal aplikasi</b> / <b>Tambahkan ke layar utama</b>.'}</div></li><li><div>Buka ikon <b>Pipeline</b> di layar HP. Anda <b>langsung masuk</b> ke akun Anda.</div></li><li><div>Saat diminta, ketuk <b>Izinkan</b> untuk notifikasi.</div></li></ol>`;
+ const draw=()=>{app.innerHTML=`<div class="card"><h1>Halo, ${esc(I.name)} 👋</h1><p class="sub">Link ini sudah menyambungkan HP Anda ke akun <b>${esc(I.user)}</b>.</p><span class="ok">✔ Akun tersambung</span>${isSecureContext?'':'<div class="warn">⚠ Halaman ini tidak memakai HTTPS, jadi pemasangan &amp; notifikasi tidak akan berfungsi. Minta admin memberi link yang diawali https://</div>'}</div>
+  <div class="card"><b>Pasang di ${isIOS?'iPhone / iPad':isAnd?'Android':'perangkat ini'}</b>${isIOS||isAnd?steps():'<p>Buka link ini dari <b>HP</b> Anda (Android: Chrome, iPhone: Safari) untuk memasang aplikasi.</p>'}${ev?'<button class="p" id="inst">⬇ Pasang aplikasi</button>':''}<button class="s" id="go">Buka aplikasi sekarang (tanpa memasang)</button></div>
+  <div class="card"><small>🔒 Link ini bersifat <b>pribadi</b> — jangan dibagikan. Bila HP hilang, minta admin mencabut akses perangkat. Untuk keluar dari akun gunakan <b>Sign out</b> di aplikasi.</small></div>`;
+  $('#go').onclick=()=>location.href=I.start;const b=$('#inst');if(b)b.onclick=async()=>{ev.prompt();const r=await ev.userChoice;if(r.outcome==='accepted'){b.textContent='✔ Terpasang — buka ikon Pipeline di layar HP';b.disabled=true}}};
+ draw();addEventListener('appinstalled',()=>{const b=$('#inst');if(b){b.textContent='✔ Terpasang — buka ikon Pipeline di layar HP';b.disabled=true}});
+}
+</script></body></html>
